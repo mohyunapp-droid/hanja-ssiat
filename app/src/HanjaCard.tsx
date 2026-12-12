@@ -17,15 +17,19 @@ export default function HanjaCard({ h, onOpen }: { h: HanjaLite; onOpen: () => v
   }, [editing])
 
   // 가로는 고정, 글자가 늘어나면 세로로 늘어나게
-  useLayoutEffect(() => {
+  const autosize = () => {
     const el = inputRef.current
     if (!el) return
     el.style.height = 'auto'
     el.style.height = `${el.scrollHeight}px`
-  }, [hint, editing])
+  }
+  useLayoutEffect(autosize, [editing])
 
+  // 입력칸은 쓰는 동안 앱이 건드리지 않고(한글 조합이 꼬이지 않게), 다 쓴 뒤 한 번만 읽어 저장
   const commit = () => {
-    const v = hint.trim()
+    const el = inputRef.current
+    if (!el) return
+    const v = el.value.replace(/\n/g, ' ').trim()
     setHint(v)
     saveHint(h.h, v)
     setEditing(false)
@@ -75,11 +79,11 @@ export default function HanjaCard({ h, onOpen }: { h: HanjaLite; onOpen: () => v
         >
           <textarea
             ref={inputRef}
-            value={hint}
+            defaultValue={hint}
             rows={1}
             maxLength={60}
             placeholder="연상 단어"
-            onChange={(e) => setHint(e.target.value.replace(/\n/g, ' '))}
+            onInput={autosize}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
                 e.preventDefault()
