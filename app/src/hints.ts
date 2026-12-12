@@ -48,3 +48,24 @@ export const hintedChars = (): Set<string> => {
   }
   return s
 }
+
+// 힌트 백업: 저장된 힌트를 읽기만 해서 파일 하나로 내려받음 (저장된 내용은 바꾸지 않음)
+export const exportHints = (): number => {
+  const hints: Record<string, string> = {}
+  for (const h of [...hintedChars()].sort()) hints[h] = loadHint(h)
+  const n = Object.keys(hints).length
+  if (!n) return 0
+  const d = new Date()
+  const p = (x: number) => String(x).padStart(2, '0')
+  const stamp = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`
+  const body = JSON.stringify({ app: 'hanja-ssiat', kind: 'hints', exported: d.toISOString(), count: n, hints }, null, 1)
+  const url = URL.createObjectURL(new Blob([body], { type: 'application/json' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `hanja-hints-${stamp}.json`
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  return n
+}

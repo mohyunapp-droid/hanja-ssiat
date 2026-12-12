@@ -4,7 +4,7 @@ import { loadIndex } from './data'
 import GroupCompose from './GroupCompose'
 import HanjaCard from './HanjaCard'
 import Quiz from './Quiz'
-import { HINTS_CHANGED, markedWords, type MarkKind } from './hints'
+import { exportHints, HINTS_CHANGED, markedWords, type MarkKind } from './hints'
 
 const INITIALS = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ']
 const TABS = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ']
@@ -152,6 +152,16 @@ export default function App() {
             {gradeLabel(g)}
           </button>
         ))}
+        <button
+          className="export-hints"
+          title="지금까지 쓴 힌트를 파일로 내려받아요 (백업)"
+          onClick={() => {
+            const n = exportHints()
+            if (!n) alert('아직 저장된 힌트가 없어요.')
+          }}
+        >
+          💾 힌트 내보내기
+        </button>
       </header>
 
       <aside className="seeds" aria-label="씨앗글자">

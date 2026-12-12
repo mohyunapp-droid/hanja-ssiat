@@ -581,3 +581,4 @@ button.primary { background: var(--accent); color: #fff; border-color: var(--acc
 .kind-tabs .cnt { font-size: 11px; opacity: 0.75; }
 .hint-words.hidden button { border-color: #2a7a6855; color: #2a7a68; }
 .hint-words.hidden button.on { background: #2a7a68; border-color: #2a7a68; color: #fff; }
+.grades .export-hints { margin-left: auto; border: 1px solid var(--accent); color: var(--accent); }
